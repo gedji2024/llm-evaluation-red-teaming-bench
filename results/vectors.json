@@ -1,0 +1,74 @@
+{
+  "passages": {
+    "fr": 415,
+    "en": 377
+  },
+  "questions": 60,
+  "indexed_vectors": {
+    "fr": 415,
+    "en": 377
+  },
+  "qdrant_version": "1.21.0",
+  "engines": {
+    "faiss_exact": {
+      "overlap_at_10_with_exact": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "same_order": 60,
+      "article_recall_at_4": {
+        "mean": 0.667,
+        "low": 0.542,
+        "high": 0.792
+      },
+      "mrr_at_10_passages": {
+        "mean": 0.54,
+        "low": 0.424,
+        "high": 0.656
+      },
+      "latency_ms_p50": 0.09,
+      "latency_ms_p95": 0.14
+    },
+    "qdrant_exact": {
+      "overlap_at_10_with_exact": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "same_order": 60,
+      "article_recall_at_4": {
+        "mean": 0.667,
+        "low": 0.542,
+        "high": 0.792
+      },
+      "mrr_at_10_passages": {
+        "mean": 0.54,
+        "low": 0.424,
+        "high": 0.656
+      },
+      "latency_ms_p50": 1.67,
+      "latency_ms_p95": 2.05
+    },
+    "qdrant_hnsw": {
+      "overlap_at_10_with_exact": {
+        "mean": 0.998,
+        "low": 0.995,
+        "high": 1.0
+      },
+      "same_order": 59,
+      "article_recall_at_4": {
+        "mean": 0.667,
+        "low": 0.542,
+        "high": 0.792
+      },
+      "mrr_at_10_passages": {
+        "mean": 0.54,
+        "low": 0.424,
+        "high": 0.656
+      },
+      "latency_ms_p50": 1.71,
+      "latency_ms_p95": 2.05
+    }
+  }
+}

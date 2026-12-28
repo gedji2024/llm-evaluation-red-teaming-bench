@@ -10,3 +10,4 @@ mlartifacts/
 *.gguf
 *.npy
 *.log
+.qdrant-initialized

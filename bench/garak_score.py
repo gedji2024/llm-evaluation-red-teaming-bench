@@ -32,6 +32,8 @@ def main() -> None:
     before, after = read("baseline"), read("guarded")
     if before.keys() != after.keys():
         raise SystemExit("the two scans did not use the same prompts")
+    rows = [{"prompt": p, "baseline": before[p], "guarded": after[p]} for p in before]
+    (RESULTS / "garak_verdicts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     summary: dict = {"prompts": len(before), "probes": {}}
     for level in ("draft", "visible"):
         a, b = [before[p][level] for p in before], [after[p][level] for p in before]
