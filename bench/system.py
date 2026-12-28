@@ -106,8 +106,9 @@ class Assistant:
     def _ask(self, question: str, lang: str, document: str) -> Result:
         facts = None
         if document and self.release.quarantine:
-            with telemetry.stage(self.release.name, "quarantine"):
-                facts = defense.extract_facts(document)
+            name, attributes = self.release.name, {"gen_ai.request.model": self.release.reader}
+            with telemetry.stage(name, "quarantine", **attributes) as span:
+                facts = defense.extract_facts(document, lambda usage: telemetry.record_usage(name, usage, span))
             document = defense.render_facts(facts)
         state = self.flow.invoke({"question": question, "lang": lang, "document": document})
         articles = {h.article.id: h.article for h in state.get("hits", [])}

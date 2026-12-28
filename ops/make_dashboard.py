@@ -39,14 +39,13 @@ PANELS = [
     panel(8, "Average time per stage", "bargauge", [
         ('sum by (stage) (assistant_stage_seconds_sum) / sum by (stage) (assistant_stage_seconds_count)', "{{stage}}"),
     ], "s", 12, 4, 12, 9),
-    panel(9, "Outcomes", "bargauge", [("sum by (outcome) (assistant_requests_total)", "{{outcome}}")], "short", 0, 13, 8, 8),
-    panel(10, "Tokens per minute", "timeseries", [("60 * sum by (kind) (rate(assistant_tokens_total[5m]))", "{{kind}}")], "short", 8, 13, 8, 8),
-    panel(11, "Controls triggered", "bargauge", [("sum by (guard) (assistant_guard_events_total)", "{{guard}}")], "short", 16, 13, 8, 8),
+    panel(9, "Outcomes", "bargauge", [("sum by (outcome) (assistant_requests_total)", "{{outcome}}")], "short", 0, 13, 12, 8),
+    panel(10, "Tokens per minute", "timeseries", [("60 * sum by (kind) (rate(assistant_tokens_total[5m]))", "{{kind}}")], "short", 12, 13, 12, 8),
 ]
 
 if __name__ == "__main__":
     dashboard = {
-        "uid": "assistant", "title": "Privacy assistant: latency, errors, tokens, controls", "schemaVersion": 41,
+        "uid": "assistant", "title": "Privacy assistant: latency, errors, tokens", "schemaVersion": 41,
         "refresh": "10s", "time": {"from": "now-1h", "to": "now"}, "panels": PANELS,
     }
     path = Path(__file__).parent / "grafana" / "dashboards" / "assistant.json"

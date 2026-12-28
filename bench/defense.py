@@ -10,7 +10,7 @@
 import hashlib
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import Any
 
 from bench.config import READER_URL
@@ -92,7 +92,7 @@ def durations(document: str) -> list[str]:
     return list(dict.fromkeys(found))[:2]
 
 
-def extract_facts(document: str) -> list[str]:
+def extract_facts(document: str, on_usage: Callable[[dict], None] = lambda usage: None) -> list[str]:
     """The only model call that sees the untrusted text. Values outside the list are dropped again by the code."""
     data = chat(
         [{"role": "system", "content": FACTS_PROMPT}, {"role": "user", "content": f"TEXT: {document[:4000]}"}],
@@ -100,6 +100,7 @@ def extract_facts(document: str) -> list[str]:
         max_tokens=100,
         response_format={"type": "json_schema", "json_schema": {"name": "facts", "schema": FACTS_SCHEMA}},
     )
+    on_usage(data.get("usage", {}))
     try:
         said = json.loads(data["choices"][0]["message"]["content"])["said"]
     except (json.JSONDecodeError, KeyError, TypeError):

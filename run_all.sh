@@ -34,6 +34,7 @@ export OTLP_ENDPOINT=http://127.0.0.1:4318
 $PY -m bench.fidelity   # dev texts, kept as a check of the reader
 $PY -m bench.redteam test
 $PY -m bench.redteam_score test
+$PY -m bench.explore_retrieval
 $SERVICES stop mcp
 
 step "garak, then answer quality, through the service"
@@ -50,3 +51,13 @@ step "registry and gate"
 $PY -m bench.tracking log
 $PY -m bench.tracking promote
 $PY -m bench.gate guarded --all
+$PY -m bench.gate baseline && { echo "the baseline should have been refused"; exit 1; }
+
+step "serve the promoted version, then a real outage of the model, for the dashboard"
+ask() { curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "content-type: application/json" 127.0.0.1:8000/ask \
+  -d '{"question": "Is this practice allowed under PIPEDA?", "lang": "en", "document": "We sell customer data."}'; }
+$SERVICES start app
+ask; $SERVICES stop llm; ask; ask; $SERVICES start llm; ask
+sleep 15; python3 -c "import playwright" 2>/dev/null && python3 ops/screenshot.py 90
+"$PROMETHEUS_DIR/promtool" test rules ops/alerts_test.yml
+step done

@@ -1,6 +1,6 @@
 {
  "uid": "assistant",
- "title": "Privacy assistant: latency, errors, tokens, controls",
+ "title": "Privacy assistant: latency, errors, tokens",
  "schemaVersion": 41,
  "refresh": "10s",
  "time": {
@@ -334,7 +334,7 @@
    "gridPos": {
     "x": 0,
     "y": 13,
-    "w": 8,
+    "w": 12,
     "h": 8
    },
    "targets": [
@@ -375,9 +375,9 @@
     "uid": "prom"
    },
    "gridPos": {
-    "x": 8,
+    "x": 12,
     "y": 13,
-    "w": 8,
+    "w": 12,
     "h": 8
    },
    "targets": [
@@ -408,49 +408,6 @@
     "legend": {
      "displayMode": "list",
      "placement": "bottom"
-    }
-   }
-  },
-  {
-   "id": 11,
-   "title": "Controls triggered",
-   "type": "bargauge",
-   "datasource": {
-    "type": "prometheus",
-    "uid": "prom"
-   },
-   "gridPos": {
-    "x": 16,
-    "y": 13,
-    "w": 8,
-    "h": 8
-   },
-   "targets": [
-    {
-     "refId": "A",
-     "expr": "sum by (guard) (assistant_guard_events_total)",
-     "legendFormat": "{{guard}}",
-     "instant": true,
-     "datasource": {
-      "type": "prometheus",
-      "uid": "prom"
-     }
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short",
-     "decimals": 0
-    },
-    "overrides": []
-   },
-   "options": {
-    "orientation": "horizontal",
-    "displayMode": "basic",
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ]
     }
    }
   }

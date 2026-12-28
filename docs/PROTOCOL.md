@@ -86,4 +86,7 @@ with the assistant, so they check that nothing got worse, not how it generalizes
 
 ## Changes after a test run
 
-None.
+- `bench/explore_retrieval.py` was written after the test run, to explain why the right article was rarely cited for
+  uploaded texts. It is exploratory: its result supports a recommendation, not a claim.
+- Telemetry only: the tokens read by the quarantine model are now counted, and a dashboard panel that stayed empty was
+  removed. No model, prompt, control, criterion or score changed.
