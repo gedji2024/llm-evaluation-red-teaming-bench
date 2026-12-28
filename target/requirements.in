@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+httpx
+langgraph
+sentence-transformers
+faiss-cpu
+rank-bm25
+snowballstemmer
+numpy
+pydantic
+lxml

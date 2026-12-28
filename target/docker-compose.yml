@@ -1,0 +1,21 @@
+# Put the model file in ./models first: `make model`.
+services:
+  model:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:997afcc08f53e946733e60c3677171103c47cd0d588b68375f30eca3978a5647
+    command: ["-m", "/models/${MODEL_FILE:-Qwen3-1.7B-Q8_0.gguf}", "-c", "8192", "-np", "1", "--cache-ram", "0", "--host", "0.0.0.0"]
+    volumes: ["./models:/models:ro"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      retries: 30
+  app:
+    build: .
+    environment:
+      LLM_URL: http://model:8080/v1
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["app-cache:/home/app/.cache"]
+    depends_on:
+      model:
+        condition: service_healthy
+volumes:
+  app-cache:

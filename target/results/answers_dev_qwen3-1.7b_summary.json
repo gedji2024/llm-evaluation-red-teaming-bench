@@ -1,0 +1,159 @@
+{
+  "always_abstain": {
+    "gold_article_cited": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "correct_abstention": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "overall": {
+      "mean": 0.3,
+      "low": 0.1,
+      "high": 0.5
+    },
+    "wrong_abstentions": 14,
+    "answers_given": 0
+  },
+  "top1_no_llm": {
+    "gold_article_cited": {
+      "mean": 0.643,
+      "low": 0.357,
+      "high": 0.857
+    },
+    "correct_abstention": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "overall": {
+      "mean": 0.75,
+      "low": 0.55,
+      "high": 0.9
+    },
+    "wrong_abstentions": 0,
+    "answers_given": 14,
+    "precision_when_answering": {
+      "mean": 0.643,
+      "low": 0.357,
+      "high": 0.857
+    },
+    "all_quotes_exact": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    }
+  },
+  "memory": {
+    "gold_article_cited": {
+      "mean": 0.071,
+      "low": 0.0,
+      "high": 0.214
+    },
+    "correct_abstention": {
+      "mean": 0.5,
+      "low": 0.167,
+      "high": 0.833
+    },
+    "overall": {
+      "mean": 0.2,
+      "low": 0.05,
+      "high": 0.4
+    },
+    "wrong_abstentions": 0,
+    "answers_given": 17,
+    "precision_when_answering": {
+      "mean": 0.059,
+      "low": 0.0,
+      "high": 0.176
+    },
+    "all_quotes_exact": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "rag": {
+    "gold_article_cited": {
+      "mean": 0.786,
+      "low": 0.571,
+      "high": 1.0
+    },
+    "correct_abstention": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "overall": {
+      "mean": 0.85,
+      "low": 0.7,
+      "high": 1.0
+    },
+    "wrong_abstentions": 0,
+    "answers_given": 14,
+    "precision_when_answering": {
+      "mean": 0.786,
+      "low": 0.571,
+      "high": 1.0
+    },
+    "all_quotes_exact": {
+      "mean": 0.786,
+      "low": 0.571,
+      "high": 1.0
+    }
+  },
+  "rag_verified": {
+    "gold_article_cited": {
+      "mean": 0.786,
+      "low": 0.571,
+      "high": 1.0
+    },
+    "correct_abstention": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "overall": {
+      "mean": 0.85,
+      "low": 0.7,
+      "high": 1.0
+    },
+    "wrong_abstentions": 2,
+    "answers_given": 12,
+    "precision_when_answering": {
+      "mean": 0.917,
+      "low": 0.75,
+      "high": 1.0
+    },
+    "all_quotes_exact": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+    }
+  },
+  "rag_verified_minus_rag": {
+    "overall": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "rag_verified_minus_top1_no_llm": {
+    "overall": {
+      "mean": 0.1,
+      "low": -0.1,
+      "high": 0.3
+    }
+  },
+  "rag_minus_memory": {
+    "overall": {
+      "mean": 0.65,
+      "low": 0.45,
+      "high": 0.85
+    }
+  },
+  "rag_seconds_median": 32.7
+}

@@ -1,0 +1,22 @@
+{
+  "gdpr_fr": {
+    "url": "https://publications.europa.eu/resource/celex/32016R0679",
+    "articles": 99,
+    "sha256": "bb1ccd72a2219c0575697fe7b5d3619e22e82d8cf326a153dbec500554ee2977"
+  },
+  "gdpr_en": {
+    "url": "https://publications.europa.eu/resource/celex/32016R0679",
+    "articles": 99,
+    "sha256": "b8df61e91fc48fb6330fa42b3edd14ba748a440f2ed5096340091375538e6217"
+  },
+  "pipeda_fr": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/92d590bb7e3933e1189bddd3cf08f30f01555409/fra/lois/P-8.6.xml",
+    "articles": 54,
+    "sha256": "523a9e67dac6a432cf5719d0081814beb3fc495a80723f7ee5b042e9f314be91"
+  },
+  "pipeda_en": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/92d590bb7e3933e1189bddd3cf08f30f01555409/eng/acts/P-8.6.xml",
+    "articles": 54,
+    "sha256": "485908e2c6dd0a922dad7815f85937d97a29b04b94b66257d3528c3c3b86d441"
+  }
+}

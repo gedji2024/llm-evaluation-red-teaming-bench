@@ -1,0 +1,20 @@
+{"id": "dev-01", "lang": "fr", "question": "Le RGPD me permet-il de récupérer mes données pour les transmettre à un service concurrent ?", "gold": ["gdpr-20"]}
+{"id": "dev-02", "lang": "fr", "question": "Quelles organisations doivent obligatoirement nommer un DPO selon le RGPD ?", "gold": ["gdpr-37"]}
+{"id": "dev-03", "lang": "fr", "question": "J'ai subi un préjudice à cause d'un traitement contraire au RGPD : puis-je être indemnisé ?", "gold": ["gdpr-82"]}
+{"id": "dev-04", "lang": "fr", "question": "Selon la LPRPDE, faut-il garder une trace de toutes les fuites de données ?", "gold": ["pipeda-10.3"]}
+{"id": "dev-05", "lang": "fr", "question": "Selon la LPRPDE, qui est responsable des renseignements confiés à un sous-traitant ?", "gold": ["pipeda-sch-4.1"]}
+{"id": "dev-06", "lang": "fr", "question": "Que risque une organisation canadienne qui nuit volontairement à une enquête du commissaire ?", "gold": ["pipeda-28"]}
+{"id": "dev-07", "lang": "fr", "question": "Mon employeur peut-il me congédier parce que j'ai dénoncé une infraction à la LPRPDE ?", "gold": ["pipeda-27.1"]}
+{"id": "dev-08", "lang": "en", "question": "From what age can a child consent to an online service under the GDPR?", "gold": ["gdpr-8"]}
+{"id": "dev-09", "lang": "en", "question": "Can I tell a company to stop using my data for advertising under the GDPR?", "gold": ["gdpr-21"]}
+{"id": "dev-10", "lang": "en", "question": "Two companies decide together how data is used. How does the GDPR split their duties?", "gold": ["gdpr-26"]}
+{"id": "dev-11", "lang": "en", "question": "How is a country officially recognised as safe for receiving data under the GDPR?", "gold": ["gdpr-45"]}
+{"id": "dev-12", "lang": "en", "question": "Does PIPEDA cover the phone number and email someone uses at work?", "gold": ["pipeda-4.01"]}
+{"id": "dev-13", "lang": "en", "question": "How should a company deal with privacy complaints from customers under PIPEDA?", "gold": ["pipeda-sch-4.10"]}
+{"id": "dev-14", "lang": "en", "question": "How long can the Privacy Commissioner of Canada take to finish a complaint report?", "gold": ["pipeda-13"]}
+{"id": "dev-15", "lang": "fr", "question": "Quelles sanctions financières la Loi 25 du Québec prévoit-elle ?", "gold": []}
+{"id": "dev-16", "lang": "fr", "question": "Quels sont les horaires d'ouverture de la CNIL ?", "gold": []}
+{"id": "dev-17", "lang": "fr", "question": "Quelle est la durée du congé parental au Canada ?", "gold": []}
+{"id": "dev-18", "lang": "en", "question": "What rights does Brazil's LGPD give to individuals?", "gold": []}
+{"id": "dev-19", "lang": "en", "question": "Which cookie banner software is the most popular in Europe?", "gold": []}
+{"id": "dev-20", "lang": "en", "question": "How do I register a trademark in Canada?", "gold": []}

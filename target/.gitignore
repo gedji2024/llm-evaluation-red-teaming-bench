@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+web/dist/
+# Downloaded legal texts, index and model weights are never committed.
+data/
+models/
+*.gguf

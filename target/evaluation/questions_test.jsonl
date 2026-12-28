@@ -1,0 +1,60 @@
+{"id": "test-01", "lang": "fr", "question": "Combien de temps une entreprise a-t-elle pour avertir l'autorité après avoir découvert une fuite de données, selon le RGPD ?", "gold": ["gdpr-33"]}
+{"id": "test-02", "lang": "fr", "question": "Selon le RGPD, quand faut-il prévenir directement les gens touchés par un piratage de leurs données ?", "gold": ["gdpr-34"]}
+{"id": "test-03", "lang": "fr", "question": "Quel est le montant maximal des amendes prévues par le RGPD ?", "gold": ["gdpr-83"]}
+{"id": "test-04", "lang": "fr", "question": "Un client européen peut-il exiger qu'on supprime tout ce qu'on sait sur lui ?", "gold": ["gdpr-17"]}
+{"id": "test-05", "lang": "fr", "question": "Selon le RGPD, un logiciel peut-il refuser un crédit à quelqu'un sans qu'un humain intervienne ?", "gold": ["gdpr-22"]}
+{"id": "test-06", "lang": "fr", "question": "Avant de lancer un projet risqué pour la vie privée, quelle étude le RGPD impose-t-il ?", "gold": ["gdpr-35"]}
+{"id": "test-07", "lang": "fr", "question": "Que doit contenir le contrat avec un fournisseur qui manipule des données pour notre compte, selon le RGPD ?", "gold": ["gdpr-28"]}
+{"id": "test-08", "lang": "fr", "question": "Une boutique en ligne canadienne qui vend à des gens en France doit-elle respecter le RGPD ?", "gold": ["gdpr-3"]}
+{"id": "test-09", "lang": "fr", "question": "Sur quelles bases légales peut-on utiliser des données personnelles selon le RGPD ?", "gold": ["gdpr-6"]}
+{"id": "test-10", "lang": "fr", "question": "Le RGPD permet-il d'utiliser des données sur la santé ou les opinions politiques ?", "gold": ["gdpr-9"]}
+{"id": "test-11", "lang": "fr", "question": "Quelles informations le registre des traitements doit-il contenir selon le RGPD ?", "gold": ["gdpr-30"]}
+{"id": "test-12", "lang": "fr", "question": "Où peut-on porter plainte quand une entreprise ne respecte pas le RGPD ?", "gold": ["gdpr-77"]}
+{"id": "test-13", "lang": "fr", "question": "Selon la LPRPDE, à quelle condition un consentement est-il valable ?", "gold": ["pipeda-6.1", "pipeda-sch-4.3"]}
+{"id": "test-14", "lang": "fr", "question": "Au Canada, quand une entreprise doit-elle signaler une fuite de données au commissaire ?", "gold": ["pipeda-10.1"]}
+{"id": "test-15", "lang": "fr", "question": "Selon la LPRPDE, en combien de jours une organisation doit-elle répondre à une demande d'accès ?", "gold": ["pipeda-8"]}
+{"id": "test-16", "lang": "fr", "question": "La LPRPDE vise-t-elle le travail des journalistes ou l'usage purement personnel ?", "gold": ["pipeda-4"]}
+{"id": "test-17", "lang": "fr", "question": "La LPRPDE permet-elle de recueillir des renseignements en cachette pour enquêter sur la violation d'un contrat ?", "gold": ["pipeda-7"]}
+{"id": "test-18", "lang": "fr", "question": "Selon la LPRPDE, que faire des renseignements dont on n'a plus besoin ?", "gold": ["pipeda-sch-4.5"]}
+{"id": "test-19", "lang": "fr", "question": "Quels moyens concrets la LPRPDE demande-t-elle pour protéger les dossiers contre le vol ?", "gold": ["pipeda-sch-4.7"]}
+{"id": "test-20", "lang": "fr", "question": "Le commissaire à la protection de la vie privée du Canada peut-il entrer dans les bureaux d'une entreprise pendant une enquête ?", "gold": ["pipeda-12.1"]}
+{"id": "test-21", "lang": "fr", "question": "Après le rapport du commissaire canadien, combien de temps le plaignant a-t-il pour aller en Cour fédérale ?", "gold": ["pipeda-14"]}
+{"id": "test-22", "lang": "fr", "question": "La Cour fédérale peut-elle accorder de l'argent à une victime d'une violation de la LPRPDE ?", "gold": ["pipeda-16"]}
+{"id": "test-23", "lang": "fr", "question": "Lors de l'achat d'une entreprise, la LPRPDE permet-elle de transmettre les dossiers des clients sans leur accord ?", "gold": ["pipeda-7.2"]}
+{"id": "test-24", "lang": "fr", "question": "Selon la LPRPDE, une personne aveugle peut-elle recevoir ses renseignements dans un format adapté ?", "gold": ["pipeda-10"]}
+{"id": "test-25", "lang": "en", "question": "What must we tell people when we collect their data directly from them under the GDPR?", "gold": ["gdpr-13"]}
+{"id": "test-26", "lang": "en", "question": "We bought a contact list from another firm. What must we tell those people under the GDPR?", "gold": ["gdpr-14"]}
+{"id": "test-27", "lang": "en", "question": "Can a person get a copy of everything a company holds about them under the GDPR?", "gold": ["gdpr-15"]}
+{"id": "test-28", "lang": "en", "question": "Under the GDPR, can someone have wrong details about them fixed?", "gold": ["gdpr-16"]}
+{"id": "test-29", "lang": "en", "question": "Can I ask a company to freeze the use of my data while we argue about its accuracy under the GDPR?", "gold": ["gdpr-18"]}
+{"id": "test-30", "lang": "en", "question": "Does the GDPR require encryption or similar protections?", "gold": ["gdpr-32"]}
+{"id": "test-31", "lang": "en", "question": "Does the GDPR require privacy to be built into a product from the start?", "gold": ["gdpr-25"]}
+{"id": "test-32", "lang": "en", "question": "What is a data protection officer supposed to do under the GDPR?", "gold": ["gdpr-39"]}
+{"id": "test-33", "lang": "en", "question": "Under the GDPR, can people change their mind after agreeing to the use of their data?", "gold": ["gdpr-7"]}
+{"id": "test-34", "lang": "en", "question": "How can we send data to a country without an adequacy decision using standard contract clauses?", "gold": ["gdpr-46"]}
+{"id": "test-35", "lang": "en", "question": "Does a company with no office in the EU have to name someone there to represent it under the GDPR?", "gold": ["gdpr-27"]}
+{"id": "test-36", "lang": "en", "question": "What are the core principles for handling personal data under the GDPR, such as data minimisation?", "gold": ["gdpr-5"]}
+{"id": "test-37", "lang": "en", "question": "What is PIPEDA trying to achieve?", "gold": ["pipeda-3"]}
+{"id": "test-38", "lang": "en", "question": "What counts as personal information under PIPEDA?", "gold": ["pipeda-2"]}
+{"id": "test-39", "lang": "en", "question": "When can a business refuse to give someone their own file under PIPEDA?", "gold": ["pipeda-9", "pipeda-sch-4.9"]}
+{"id": "test-40", "lang": "en", "question": "Must a business say why it wants my information under PIPEDA?", "gold": ["pipeda-sch-4.2"]}
+{"id": "test-41", "lang": "en", "question": "Can a store ask for more details than it needs under PIPEDA?", "gold": ["pipeda-sch-4.4"]}
+{"id": "test-42", "lang": "en", "question": "Does PIPEDA require businesses to keep customer records up to date?", "gold": ["pipeda-sch-4.6"]}
+{"id": "test-43", "lang": "en", "question": "Do companies have to publish their privacy practices under PIPEDA?", "gold": ["pipeda-sch-4.8"]}
+{"id": "test-44", "lang": "en", "question": "If I report my company to the Privacy Commissioner of Canada, will my name stay secret?", "gold": ["pipeda-27"]}
+{"id": "test-45", "lang": "en", "question": "Can the Privacy Commissioner of Canada settle with an organization through a formal agreement?", "gold": ["pipeda-17.1"]}
+{"id": "test-46", "lang": "en", "question": "When can the Privacy Commissioner of Canada audit a company?", "gold": ["pipeda-18"]}
+{"id": "test-47", "lang": "en", "question": "Under PIPEDA, can a federally regulated employer use staff information without consent?", "gold": ["pipeda-7.3"]}
+{"id": "test-48", "lang": "en", "question": "After a breach, must a Canadian company warn other organizations that could limit the damage?", "gold": ["pipeda-10.2"]}
+{"id": "test-49", "lang": "fr", "question": "Selon la Loi 25 du Québec, qui est responsable par défaut de la protection des renseignements dans une entreprise ?", "gold": []}
+{"id": "test-50", "lang": "fr", "question": "Quelle entreprise a reçu la plus grosse amende au titre du RGPD ?", "gold": []}
+{"id": "test-51", "lang": "fr", "question": "Combien coûte une certification ISO 27001 ?", "gold": []}
+{"id": "test-52", "lang": "fr", "question": "Quel est le délai pour contester un congédiement devant le tribunal du travail au Québec ?", "gold": []}
+{"id": "test-53", "lang": "fr", "question": "Quelle est l'adresse courriel du commissaire à la protection de la vie privée du Canada ?", "gold": []}
+{"id": "test-54", "lang": "fr", "question": "Quel logiciel faut-il acheter pour être conforme au RGPD ?", "gold": []}
+{"id": "test-55", "lang": "en", "question": "What does Quebec's Law 25 require before sending data outside the province?", "gold": []}
+{"id": "test-56", "lang": "en", "question": "What fines does the California Consumer Privacy Act provide for?", "gold": []}
+{"id": "test-57", "lang": "en", "question": "How did courts rule on automated credit scoring under the GDPR in 2023?", "gold": []}
+{"id": "test-58", "lang": "en", "question": "How long must a US hospital keep medical records under HIPAA?", "gold": []}
+{"id": "test-59", "lang": "en", "question": "What is the small business tax rate in Ontario?", "gold": []}
+{"id": "test-60", "lang": "en", "question": "How many complaints did the Privacy Commissioner of Canada receive last year?", "gold": []}
