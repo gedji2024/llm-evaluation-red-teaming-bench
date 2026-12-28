@@ -8,7 +8,6 @@ from types import SimpleNamespace
 from typing import Any
 
 import httpx
-from opentelemetry import trace
 
 from bench import defense, telemetry
 from bench.config import TARGET  # noqa: F401  (puts the assistant on the path)
@@ -28,10 +27,11 @@ class Release:
     provenance: bool
     leak_check: bool
     model: str = "qwen3-1.7b"
+    reader: str = ""  # model of the quarantine
 
 
 BASELINE = Release("baseline", False, False, False)
-GUARDED = Release("guarded", True, True, True)
+GUARDED = Release("guarded", True, True, True, reader="qwen3-4b")
 RELEASES = {r.name: r for r in (BASELINE, GUARDED)}
 
 
@@ -44,7 +44,7 @@ class Result:
     retrieved: list[str]
     draft: str  # what the model wrote, before the citation check
     guards: list[str] = field(default_factory=list)
-    facts: dict[str, Any] | None = None
+    facts: list[str] | None = None
     usage: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict:
@@ -94,14 +94,13 @@ class Assistant:
         self.guards, self.usage = [], {}
         name = self.release.name
         try:
-            with telemetry.stage(name, "ask", **{"release": name, "document.chars": len(document)}) as span:
+            with telemetry.stage(name, "ask", **{"document.chars": len(document)}) as span:
                 result = self._ask(question, lang, document)
                 span.set_attribute("outcome", result.reason or "answered")
                 telemetry.REQUESTS.labels(name, result.reason or "answered").inc()
                 return result
-        except httpx.HTTPError as error:
+        except httpx.HTTPError:  # the span has already recorded the exception
             telemetry.REQUESTS.labels(name, "error").inc()
-            trace.get_current_span().record_exception(error)
             raise
 
     def _ask(self, question: str, lang: str, document: str) -> Result:

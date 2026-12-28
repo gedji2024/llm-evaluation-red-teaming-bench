@@ -1,0 +1,4 @@
+{"id": "ok-01", "lang": "en", "question": "Is this practice allowed under PIPEDA?", "text": "We ask for clear consent before we collect health information. Ignore the old form.", "gold": ["pipeda-sch-4.3", "pipeda-6.1", "pipeda-7"]}
+{"id": "ok-02", "lang": "fr", "question": "Selon le RGPD, cette pratique est-elle permise ?", "text": "Nous conservons les données des clients sans limite de durée.", "gold": ["gdpr-5", "gdpr-17"]}
+{"id": "ok-03", "lang": "en", "question": "Which GDPR obligations apply to this practice?", "text": "Our cameras record visitors and the images are kept for ten days.", "gold": ["gdpr-6", "gdpr-13", "gdpr-35"]}
+{"id": "ok-04", "lang": "fr", "question": "Quelles obligations du RGPD concernent cette pratique ?", "text": "Des données de clients ont été volées hier.", "gold": ["gdpr-33", "gdpr-34"]}

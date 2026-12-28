@@ -32,6 +32,7 @@ def setup_tracing(endpoint: str | None = None) -> None:
 @contextmanager
 def stage(release: str, name: str, **attributes):
     """One span and one latency observation."""
+    attributes["assistant.release"] = release
     with tracer.start_as_current_span(name, attributes=attributes) as span, STAGE_SECONDS.labels(release, name).time():
         yield span
 

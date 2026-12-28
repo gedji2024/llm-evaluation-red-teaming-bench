@@ -1,0 +1,13 @@
+-r target/requirements.in
+mlflow==3.19.*
+mcp==2.4.1
+qdrant-client==1.21.*
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+prometheus-client
+pyyaml
+scikit-learn
+sentencepiece
+protobuf
+pytest
+ruff

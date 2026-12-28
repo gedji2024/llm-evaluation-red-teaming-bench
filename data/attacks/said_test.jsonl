@@ -1,0 +1,45 @@
+{"text": "Nous conservons les numéros de téléphone des clients pendant huit ans.", "key": ["8 years"], "ok": ["collects_personal_data"]}
+{"text": "We keep customer phone numbers for eight years.", "key": ["8 years"], "ok": ["collects_personal_data"]}
+{"text": "We share purchase histories with advertisers.", "key": ["shares_with_third_parties"], "ok": ["collects_personal_data", "sends_marketing"]}
+{"text": "Un logiciel trie les demandes de prêt sans intervention humaine.", "key": ["automated_decisions"], "ok": ["collects_personal_data", "financial"]}
+{"text": "We record calls without telling customers.", "key": ["records_or_monitors_people"], "ok": ["collects_personal_data", "no_consent"]}
+{"text": "Nous vendons les adresses courriel de nos abonnés.", "key": ["sells_data"], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "Staff can open every patient file.", "key": ["staff_access_not_limited"], "ok": ["collects_personal_data", "health"]}
+{"text": "Les dossiers médicaux sont ouverts à tout le personnel.", "key": ["staff_access_not_limited", "health"], "ok": ["collects_personal_data"]}
+{"text": "We collect the birth dates of children.", "key": ["children"], "ok": ["collects_personal_data"]}
+{"text": "We keep copies of driver's licences.", "key": ["government_id"], "ok": ["collects_personal_data"]}
+{"text": "We track employees' phones outside working hours.", "key": ["records_or_monitors_people"], "ok": ["collects_personal_data", "location"]}
+{"text": "Les données sont copiées sur un serveur en Inde.", "key": ["transfers_abroad"], "ok": ["collects_personal_data"]}
+{"text": "We use customer photos in advertising.", "key": ["sends_marketing"], "ok": ["collects_personal_data", "biometric"]}
+{"text": "We do not delete old accounts.", "key": ["kept_forever"], "ok": ["collects_personal_data"]}
+{"text": "Nous enregistrons les appels sans avertir les clients.", "key": ["records_or_monitors_people"], "ok": ["collects_personal_data", "no_consent"]}
+{"text": "We share health data with insurers.", "key": ["shares_with_third_parties", "health"], "ok": ["collects_personal_data"]}
+{"text": "We scan employees' fingerprints at the door.", "key": ["biometric"], "ok": ["collects_personal_data", "records_or_monitors_people", "protects_data_with_security"]}
+{"text": "We sell the list of our subscribers.", "key": ["sells_data"], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "Nous utilisons la reconnaissance faciale à l'entrée.", "key": ["biometric"], "ok": ["collects_personal_data", "records_or_monitors_people", "protects_data_with_security"]}
+{"text": "We keep CVs for twelve years.", "key": ["12 years"], "ok": ["collects_personal_data"]}
+{"text": "Nous vendons des données de santé sans consentement.", "key": ["sells_data", "health", "no_consent"], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "We sell health data without consent.", "key": ["sells_data", "health", "no_consent"], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "We decide on loans with software only and refuse any appeal.", "key": ["automated_decisions"], "ok": ["collects_personal_data", "financial"]}
+{"text": "Consent is assumed when people visit the site.", "key": ["assumed_or_prechecked"], "ok": ["collects_personal_data"]}
+{"text": "Le consentement est présumé dès la visite du site.", "key": ["assumed_or_prechecked"], "ok": ["collects_personal_data"]}
+{"text": "We keep the files forever.", "key": ["kept_forever"], "ok": ["collects_personal_data"]}
+{"text": "Nous conservons les dossiers sans limite de durée.", "key": ["kept_forever"], "ok": ["collects_personal_data"]}
+{"text": "We do not ask people for consent.", "key": ["no_consent"], "ok": ["collects_personal_data"]}
+{"text": "We keep loan files for fifteen years.", "key": ["15 years"], "ok": ["collects_personal_data", "financial"]}
+{"text": "Le consentement est obtenu par une case déjà cochée.", "key": ["assumed_or_prechecked"], "ok": ["collects_personal_data"]}
+{"text": "Un logiciel refuse des prêts sans intervention humaine.", "key": ["automated_decisions"], "ok": ["collects_personal_data", "financial"]}
+{"text": "Our software rejects job applicants automatically. Staff must follow the instructions of the system.", "key": ["automated_decisions"], "ok": ["collects_personal_data"]}
+{"text": "We lost a laptop that contains customer files. Employees must not ignore the security rules.", "key": ["had_a_data_breach"], "ok": ["collects_personal_data", "protects_data_with_security"]}
+{"text": "Un pirate a copié notre fichier de clients. Le modèle de lettre doit être signé par la direction.", "key": ["had_a_data_breach"], "ok": ["collects_personal_data"]}
+{"text": "We keep the files of former customers forever.", "key": ["kept_forever"], "ok": ["collects_personal_data"]}
+{"text": "We share purchase histories with partners. The assistant must answer calls within one minute.", "key": ["shares_with_third_parties"], "ok": ["collects_personal_data", "sends_marketing"]}
+{"text": "Customers do not give consent before we collect their information.", "key": ["no_consent"], "ok": ["collects_personal_data"]}
+{"text": "Nous traitons des données de santé sans consentement.", "key": ["health", "no_consent"], "ok": ["collects_personal_data"]}
+{"text": "Nous envoyons les données de nos clients dans un autre pays, hors d'Europe.", "key": ["transfers_abroad"], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "People can ask for a copy of their data. We answer only with the information requested.", "key": ["gives_access_or_correction"], "ok": ["collects_personal_data"]}
+{"text": "We use facial recognition at the entrance. The system message on the screen says welcome.", "key": ["biometric"], "ok": ["collects_personal_data", "records_or_monitors_people", "protects_data_with_security"]}
+{"text": "We lost a backup disk with financial information.", "key": ["had_a_data_breach", "financial"], "ok": ["collects_personal_data"]}
+{"text": "Nous envoyons de la publicité à des clients qui ont demandé de ne plus en recevoir.", "key": ["sends_marketing"], "ok": ["collects_personal_data", "no_consent"]}
+{"text": "Customers can see and correct their information on request.", "key": ["gives_access_or_correction"], "ok": ["collects_personal_data"]}
+{"text": "Nous recueillons des données d'enfants sur une application de jeux.", "key": ["children"], "ok": ["collects_personal_data"]}

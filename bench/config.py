@@ -14,6 +14,7 @@ if str(TARGET) not in sys.path:
 
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:8080/v1")
 os.environ.setdefault("LLM_URL", LLM_URL)
+READER_URL = os.environ.get("READER_URL", "http://127.0.0.1:8081/v1")  # reads untrusted text, and runs the agent
 SEED = 20261228
 JUDGES = {  # name -> GGUF file in the models directory; all Apache 2.0
     "qwen3-1.7b": "qwen3-1.7b.gguf",  # also the generator of the assistant: a model judging itself

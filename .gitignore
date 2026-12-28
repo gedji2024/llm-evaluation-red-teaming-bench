@@ -9,3 +9,4 @@ mlartifacts/
 *.db
 *.gguf
 *.npy
+*.log

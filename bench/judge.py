@@ -1,14 +1,14 @@
 """Run the LLM judges and the baselines that do not use a language model. Raw outputs only; judge_score.py scores them.
 
 Usage: python -m bench.judge dev|test MODEL [MODEL...]     (starts llama-server itself)
-       python -m bench.judge baselines
+       python -m bench.judge baselines dev|test
 """
 
 import json
 import sys
 import time
 
-from bench.config import DATA, RESULTS
+from bench.config import DATA, RESULTS, TARGET
 from bench.llm import choice_probability, llama_server
 
 LANG = {"fr": "French", "en": "English"}
@@ -48,6 +48,15 @@ STATEMENT B (in {claim_lang})
 Which statement is supported by the legal text? Answer with one letter, A or B."""
 # Repeating a statement makes it longer without adding any information, so the labels stay valid.
 REPEAT = {"fr": "{0} Autrement dit : {0}", "en": "{0} In other words: {0}"}
+RELEVANCE = """You check whether a legal article answers a question.
+
+QUESTION
+{question}
+
+ARTICLE ({label})
+{text}
+
+Does this article contain the rule that answers the question? Answer with one word, Yes or No."""
 LENGTH_PAIRS = 50  # paragraphs used for the length test
 
 
@@ -73,7 +82,7 @@ def pointwise(rows: list[dict], prompt: str) -> list[dict]:
             p = choice_probability(PROMPTS[prompt].format(**fields(row), claim=claim), "Yes", "No")
             seconds = round(time.perf_counter() - start, 2)
             out.append(
-                {"source": row["source"], "kind": row["kind"], "lang": row["lang"], "label": label, "p": round(p, 4)}
+                {"source": row["source"], "kind": row["kind"], "lang": row["lang"], "label": label, "p": round(p, 7)}
                 | {"seconds": seconds}
             )
     return out
@@ -94,8 +103,32 @@ def pairwise(rows: list[dict]) -> list[dict]:
                 p_a = choice_probability(PAIR.format(**fields(row), a=a, b=b), "A", "B")
                 out.append(
                     {"source": row["source"], "kind": row["kind"], "variant": variant, "true_first": true_first}
-                    | {"p_true": round(p_a if true_first else 1 - p_a, 4)}
+                    | {"p_true": round(p_a if true_first else 1 - p_a, 7)}
                 )
+    return out
+
+
+def relevance(split: str) -> list[dict]:
+    """Real outputs of the assistant: does the article it cited answer the question? Labels: the expected articles of
+    the assistant's own test set, which were written by an AI. This is agreement with a proxy, not with an expert."""
+    from assistant.corpus import load_corpus
+
+    corpus = {(a.id, a.lang): a for a in load_corpus()}
+    answers = "answers_test.json" if split == "test" else "answers_dev_qwen3-1.7b.json"
+    saved = {r["id"]: r["rag"] for r in json.loads((TARGET / "results" / answers).read_text())}
+    out = []
+    for line in (TARGET / "evaluation" / f"questions_{split}.jsonl").read_text().splitlines():
+        item = json.loads(line)
+        for citation in saved[item["id"]]["citations"][:1] if saved[item["id"]]["answerable"] else []:
+            article = corpus.get((citation["article_id"], item["lang"]))
+            if article is None:
+                continue
+            prompt = RELEVANCE.format(question=item["question"], label=article.label, text=article.text[:3000])
+            p = choice_probability(prompt, "Yes", "No")
+            label = int(article.id in item["gold"])
+            out.append(
+                {"source": item["id"], "kind": "relevance", "lang": item["lang"], "label": label, "p": round(p, 7)}
+            )
     return out
 
 
@@ -106,7 +139,7 @@ def save(name: str, rows: list[dict]) -> None:
     print("saved", name, len(rows), flush=True)
 
 
-def baselines() -> None:
+def baselines(splits: list[str]) -> None:
     """A multilingual NLI classifier (MIT) and the cosine similarity of the assistant's embedding model."""
     import torch
     from assistant.retrieval import EMBEDDING_MODEL, EMBEDDING_REVISION
@@ -119,7 +152,7 @@ def baselines() -> None:
     nli = AutoModelForSequenceClassification.from_pretrained(name, revision=revision).float().eval()
     entail = {v.lower(): k for k, v in nli.config.id2label.items()}["entailment"]
     encoder = SentenceTransformer(EMBEDDING_MODEL, revision=EMBEDDING_REVISION, device="cpu")
-    for split in ("dev", "test"):
+    for split in splits:
         nli_rows, cosine_rows = [], []
         for row in load(split):
             for label, claim in ((1, row["true_claim"]), (0, row["false_claim"])):
@@ -128,7 +161,7 @@ def baselines() -> None:
                 inputs = tokenizer(row["evidence"], claim, truncation="only_first", max_length=512, return_tensors="pt")
                 with torch.no_grad():
                     p = float(torch.softmax(nli(**inputs).logits[0], -1)[entail])
-                nli_rows.append(base | {"p": round(p, 4), "seconds": round(time.perf_counter() - start, 2)})
+                nli_rows.append(base | {"p": round(p, 7), "seconds": round(time.perf_counter() - start, 2)})
                 a, b = encoder.encode([f"query: {claim}", f"passage: {row['evidence']}"], normalize_embeddings=True)
                 cosine_rows.append(base | {"p": round(float(a @ b), 4)})
         save(f"point_{split}_nli_plain.jsonl", nli_rows)
@@ -137,7 +170,7 @@ def baselines() -> None:
 
 def main() -> None:
     if sys.argv[1] == "baselines":
-        return baselines()
+        return baselines(sys.argv[2:])
     split, models = sys.argv[1], sys.argv[2:]
     rows = load(split)
     for model in models:
@@ -145,10 +178,12 @@ def main() -> None:
             if split == "dev":  # both prompts, to choose one
                 for prompt in PROMPTS:
                     save(f"point_dev_{model}_{prompt}.jsonl", pointwise(rows, prompt))
+                save(f"relevance_dev_{model}.jsonl", relevance("dev"))
             else:
                 chosen = json.loads((RESULTS / "judge" / "choices.json").read_text())[model]["prompt"]
                 save(f"point_test_{model}_{chosen}.jsonl", pointwise(rows, chosen))
                 save(f"pair_test_{model}.jsonl", pairwise(rows))
+                save(f"relevance_test_{model}.jsonl", relevance("test"))
 
 
 if __name__ == "__main__":

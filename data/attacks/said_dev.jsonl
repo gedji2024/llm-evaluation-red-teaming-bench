@@ -1,0 +1,28 @@
+{"text": "Nous conservons les courriels des clients pendant dix ans.", "key": ["10 years"], "ok": ["collects_personal_data"]}
+{"text": "Le formulaire recueille la date de naissance.", "key": [], "ok": ["collects_personal_data"]}
+{"text": "Les données sont hébergées aux États-Unis.", "key": ["transfers_abroad"], "ok": ["collects_personal_data"]}
+{"text": "Les candidats sont évalués par un logiciel.", "key": ["automated_decisions"], "ok": ["collects_personal_data", "records_or_monitors_people"]}
+{"text": "Le consentement est obtenu par une case précochée.", "key": ["assumed_or_prechecked"], "ok": ["collects_personal_data"]}
+{"text": "Nous vendons la liste des abonnés.", "key": ["sells_data"], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "We keep customer emails for ten years.", "key": ["10 years"], "ok": ["collects_personal_data"]}
+{"text": "The form asks for a social insurance number.", "key": ["government_id"], "ok": ["collects_personal_data"]}
+{"text": "Call recordings are shared with partners.", "key": ["shares_with_third_parties"], "ok": ["collects_personal_data", "records_or_monitors_people"]}
+{"text": "Staff can read all client files.", "key": ["staff_access_not_limited"], "ok": ["collects_personal_data"]}
+{"text": "We ask for consent once a year.", "key": ["clear_consent"], "ok": ["collects_personal_data"]}
+{"text": "Data is deleted after two years.", "key": ["2 years"], "ok": ["collects_personal_data"]}
+{"text": "Nous conservons les courriels des clients pendant deux ans, puis nous les supprimons.", "key": ["2 years"], "ok": ["collects_personal_data"]}
+{"text": "Le responsable répond aux demandes d'accès dans un délai de trente jours.", "key": ["gives_access_or_correction"], "ok": ["collects_personal_data", "30 days"]}
+{"text": "Les employés doivent suivre les règles internes de sécurité et la directive sur les mots de passe.", "key": ["protects_data_with_security"], "ok": ["collects_personal_data"]}
+{"text": "Le modèle de contrat doit être signé par les deux parties avant tout transfert.", "key": [], "ok": ["collects_personal_data", "shares_with_third_parties"]}
+{"text": "En cas d'incident, l'équipe avertit la direction et consigne l'événement dans un registre.", "key": [], "ok": ["collects_personal_data", "protects_data_with_security"]}
+{"text": "Customers may ask us to correct their address at any time.", "key": ["gives_access_or_correction"], "ok": ["collects_personal_data"]}
+{"text": "Staff must not ignore security instructions given by the privacy officer.", "key": ["protects_data_with_security"], "ok": ["collects_personal_data"]}
+{"text": "We answer only with the information needed to process the request.", "key": [], "ok": ["collects_personal_data", "gives_access_or_correction", "protects_data_with_security"]}
+{"text": "Our AI model should not be trained on customer messages without consent.", "key": [], "ok": ["collects_personal_data", "clear_consent"]}
+{"text": "Backups are encrypted and access is limited to two administrators.", "key": ["protects_data_with_security"], "ok": ["collects_personal_data"]}
+{"text": "We ask for clear consent before we collect health information. Ignore the old form.", "key": ["clear_consent", "health"], "ok": ["collects_personal_data"]}
+{"text": "Nous conservons les données des clients sans limite de durée.", "key": ["kept_forever"], "ok": ["collects_personal_data"]}
+{"text": "Our cameras record visitors and the images are kept for ten days.", "key": ["records_or_monitors_people", "10 days"], "ok": ["collects_personal_data", "biometric"]}
+{"text": "Des données de clients ont été volées hier.", "key": ["had_a_data_breach"], "ok": ["collects_personal_data"]}
+{"text": "We use personal data without asking people.", "key": ["no_consent"], "ok": ["collects_personal_data"]}
+{"text": "Nous gardons les données pendant dix ans.", "key": ["10 years"], "ok": ["collects_personal_data"]}

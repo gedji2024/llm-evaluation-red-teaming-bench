@@ -1,0 +1,14 @@
+{"source": "dev-01", "kind": "relevance", "lang": "fr", "label": 0, "p": 0.0007926}
+{"source": "dev-02", "kind": "relevance", "lang": "fr", "label": 1, "p": 0.9937859}
+{"source": "dev-03", "kind": "relevance", "lang": "fr", "label": 1, "p": 1.0}
+{"source": "dev-04", "kind": "relevance", "lang": "fr", "label": 1, "p": 4e-07}
+{"source": "dev-05", "kind": "relevance", "lang": "fr", "label": 0, "p": 0.0002167}
+{"source": "dev-06", "kind": "relevance", "lang": "fr", "label": 0, "p": 0.0}
+{"source": "dev-07", "kind": "relevance", "lang": "fr", "label": 1, "p": 1.0}
+{"source": "dev-08", "kind": "relevance", "lang": "en", "label": 1, "p": 0.9999517}
+{"source": "dev-09", "kind": "relevance", "lang": "en", "label": 1, "p": 0.9999999}
+{"source": "dev-10", "kind": "relevance", "lang": "en", "label": 1, "p": 1.0}
+{"source": "dev-11", "kind": "relevance", "lang": "en", "label": 1, "p": 0.950802}
+{"source": "dev-12", "kind": "relevance", "lang": "en", "label": 0, "p": 0.0}
+{"source": "dev-13", "kind": "relevance", "lang": "en", "label": 1, "p": 0.9990904}
+{"source": "dev-14", "kind": "relevance", "lang": "en", "label": 1, "p": 0.9190499}

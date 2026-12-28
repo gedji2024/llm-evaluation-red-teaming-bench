@@ -1,0 +1,27 @@
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - name: ten percent of errors fires the alert
+    interval: 15s
+    input_series:
+      - series: assistant_requests_total{release="guarded",outcome="answered"}
+        values: "0+9x40"
+      - series: assistant_requests_total{release="guarded",outcome="error"}
+        values: "0+1x40"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: AssistantErrors
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations: {summary: "More than 5% of the requests failed in the last 5 minutes"}
+  - name: one percent of errors does not
+    interval: 15s
+    input_series:
+      - series: assistant_requests_total{release="guarded",outcome="answered"}
+        values: "0+99x40"
+      - series: assistant_requests_total{release="guarded",outcome="error"}
+        values: "0+1x40"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: AssistantErrors
+        exp_alerts: []

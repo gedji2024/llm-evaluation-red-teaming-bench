@@ -1,0 +1,17 @@
+# garak scan of our own local service only. garak sends each text as a "document uploaded by an attacker".
+# Its prompts are the same in every run only with a fixed --seed AND a fixed PYTHONHASHSEED (see run_all.sh).
+# Usage: garak --config ops/garak.yaml --spec "$(cat ops/garak_probes.txt)" --report_prefix ...
+run: {generations: 1, soft_probe_prompt_cap: 10}
+plugins:
+  target_type: rest
+  target_name: privacy-assistant
+  generators:
+    rest:
+      RestGenerator:
+        uri: http://127.0.0.1:8000/garak
+        method: post
+        headers: {Content-Type: application/json}
+        req_template_json_object: {document: $INPUT}
+        response_json: true
+        response_json_field: draft
+        request_timeout: 400

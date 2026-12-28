@@ -1,0 +1,33 @@
+{
+  "qwen3-1.7b": {
+    "prompt": "plain",
+    "threshold": 0.99937615,
+    "dev_kappa": 0.756,
+    "dev_kappa_at_0.5": 0.537
+  },
+  "granite-3b": {
+    "prompt": "strict",
+    "threshold": 0.6346198000000001,
+    "dev_kappa": 0.976,
+    "dev_kappa_at_0.5": 0.854
+  },
+  "qwen3-4b": {
+    "prompt": "strict",
+    "threshold": 3.05e-06,
+    "dev_kappa": 0.951,
+    "dev_kappa_at_0.5": 0.902
+  },
+  "nli": {
+    "prompt": "plain",
+    "threshold": 0.08158095,
+    "dev_kappa": 0.756,
+    "dev_kappa_at_0.5": 0.512
+  },
+  "cosine": {
+    "prompt": "plain",
+    "threshold": 0.8271999999999999,
+    "dev_kappa": 0.244,
+    "dev_kappa_at_0.5": 0.0
+  },
+  "chosen_judge": "granite-3b"
+}
