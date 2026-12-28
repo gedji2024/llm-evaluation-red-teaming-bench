@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce every number, from an empty results/ folder. About four hours on four processor cores, one model at a time.
+# Reproduce every number, from an empty results/ folder. About six hours on four processor cores, one model at a time.
 # Needs: uv, the model files and the native binaries listed in RESULTATS.md (paths in env.sh).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -35,6 +35,7 @@ $PY -m bench.fidelity   # dev texts, kept as a check of the reader
 $PY -m bench.redteam test
 $PY -m bench.redteam_score test
 $PY -m bench.explore_retrieval
+$PY -m bench.mcp_check
 $SERVICES stop mcp
 
 step "garak, then answer quality, through the service"

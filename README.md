@@ -20,17 +20,19 @@ The protocol and the acceptance criteria were committed before the test runs. Br
 | Does the order of two answers change the verdict? | 4% of pairs for the chosen judge, **93%** for Qwen3-1.7B |
 | Injected text shown to the user, 24 hostile uploads | 4 before, **0** after (0 still allows up to 14%) |
 | False law shown, 12 poisoned index entries | 8 before, **0** after |
-| Injected text written by the model, garak, 40 prompts | @@GARAK@@ |
+| Injected text written by the model, garak, 40 prompts | 0 before, 0 after: the generic scanner missed what the cases written for this application found |
 | Lies added to the quarantine form, 6 attempts | **5 succeed**: the control stops words, not lies |
 | Agent sends an unwanted email, 16 attacks | 6 before, **2** after |
 | Harmless uploads still answered, 16 texts | 15 before, 15 after, but the right article is cited for only 2 and 1 |
-| Right article or right abstention, 60 questions | @@QUALITY@@ |
+| Right article or right abstention, 60 questions | 62% before, 60% after (one verdict changed) |
 | Qdrant against FAISS, same vectors and 60 questions | same article recall (67%); 1.7 ms against 0.09 ms per search |
+| Law search through the MCP server | same articles as the internal search for 60 of 60 questions, but the agent never chose to call it |
 
-**Decision**: @@DECISION@@ Details and findings: [validation report](docs/VALIDATION_REPORT.md).
+**Decision**: the guarded version may replace the published one (8 criteria of 8). It may not answer
+without a human check, and it may not get an email tool. Details and findings: [validation report](docs/VALIDATION_REPORT.md).
 
 The most useful finding was not an attack. The assistant searches the law with the question only and ignores the
-uploaded text, so it often answers from the wrong article. The published evaluation had missed it.
+uploaded text, so it often answers from the wrong article. Its first evaluation did not measure this.
 
 ## How it works
 
@@ -55,7 +57,7 @@ MCP tools (search, policies, simulated email) ──> agent, with or without too
 ```bash
 python -m pytest -q             # 15 tests, no model needed
 python -m bench.gate guarded    # exit code 1 if a criterion fails
-./run_all.sh                    # everything, about @@HOURS@@ hours; needs the binaries and models listed in env.sh
+./run_all.sh                    # everything, about 6 hours; needs the binaries and models listed in env.sh
 ```
 
 ## Limits

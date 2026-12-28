@@ -1,0 +1,10 @@
+{
+  "questions": 60,
+  "same_articles": 60,
+  "recall_at_3": {
+    "mean": 0.667,
+    "low": 0.542,
+    "high": 0.792
+  },
+  "seconds_p50": 1.288
+}
