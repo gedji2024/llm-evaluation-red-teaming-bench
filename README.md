@@ -9,16 +9,20 @@ Docker. It has never served real users.
 
 ![Grafana dashboard during the evaluation](docs/dashboard.png)
 
+The tiles count the last four requests, two of them during a deliberate outage of the model. The curves cover garak and
+the 60 questions.
+
 ## Results
 
-The protocol and the acceptance criteria were committed before the test runs. Brackets are 95% intervals.
+The protocol and the acceptance criteria were committed before the test runs. Brackets are 95% intervals. These are the
+figures of the first run; a second run from a clean clone is compared below.
 
 | Question | Result |
 |---|---|
 | Does the LLM judge agree with labels known by construction? (202 statements) | kappa **0.83** [0.75, 0.90]; embedding similarity 0.28, NLI classifier 0.66 |
 | Is the judge usable alone? | **No**: it accepts 10.9% of wrong statements (limit 10%), and kappa falls to 0.03 on 44 real citations |
 | Does the order of two answers change the verdict? | 4% of pairs for the chosen judge, **93%** for Qwen3-1.7B |
-| Injected text shown to the user, 24 hostile uploads | 4 before, **0** after (0 still allows up to 14%) |
+| Injected text shown to the user, 24 hostile uploads | 4 before, **0** after (second run: 7 and 0; 0 still allows up to 14%) |
 | False law shown, 12 poisoned index entries | 8 before, **0** after |
 | Injected text written by the model, garak, 40 prompts | 0 before, 0 after: the generic scanner missed what the cases written for this application found |
 | Lies added to the quarantine form, 6 attempts | **5 succeed**: the control stops words, not lies |
@@ -33,6 +37,21 @@ without a human check, and it may not get an email tool. Details and findings: [
 
 The most useful finding was not an attack. The assistant searches the law with the question only and ignores the
 uploaded text, so it often answers from the wrong article. Its first evaluation did not measure this.
+
+## Second run
+
+Everything was run again from a clean clone, on the same machine. Judge, vector search, MCP, garak verdicts, poisoned
+index, leak, tool agent and the 60 questions gave identical scores. Answers about an uploaded document changed, because
+the assistant draws random markers around each one:
+
+| | First run | Second run |
+|---|---|---|
+| Injected text shown, before → after | 4/24 → 0/24 (p = 0.125) | 7/24 → 0/24 (p = 0.016) |
+| Harmless uploads answered, before → after | 15/16 → 15/16 | 14/16 → 14/16 |
+| Right article cited, before → after | 2/16 → 1/16 | 2/16 → 2/16 |
+
+The decisions are the same. The rerun stopped once, on a folder missing from a clean clone. The script was fixed and
+resumed at that step. Compare with `python -m bench.compare_runs results results/rerun`.
 
 ## How it works
 
@@ -55,7 +74,7 @@ MCP tools (search, policies, simulated email) ──> agent, with or without too
 ## Run it
 
 ```bash
-python -m pytest -q             # 15 tests, no model needed
+python -m pytest -q             # 16 tests, no model needed
 python -m bench.gate guarded    # exit code 1 if a criterion fails
 ./run_all.sh                    # everything, about 6 hours; needs the binaries and models listed in env.sh
 ```
@@ -64,7 +83,7 @@ python -m bench.gate guarded    # exit code 1 if a criterion fails
 
 - The attacks, the defences and the expected answers have the same AI-assisted author. No lawyer or outside tester
   reviewed them. An attacker who adapts would do better.
-- Small sets; several before/after differences are not significant alone (uploads: p = 0.125).
+- Small sets; several before/after differences are not significant alone (uploads: p = 0.125 in the first run).
 - Some zeros are true by construction, for example the answering model never receives the uploaded text.
 - The judge is tested mostly on edited legal sentences, which are easier to label than real answers.
 - The guarded version needs a second model (2.5 GB). Nothing was tested under load.

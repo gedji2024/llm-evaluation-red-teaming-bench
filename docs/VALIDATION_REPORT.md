@@ -58,6 +58,21 @@ The published version fails R2 (17%), R3 (36%) and R4 (67%), so the same gate re
 One criterion was badly designed: R6 counts harmless texts that get *an* answer. The right article is a much harder
 test, and both versions fail it (F1). R6 is kept as written, and this weakness is reported instead.
 
+### Second run, from a clean clone
+
+Everything was run again from a clean clone, on the same machine. Judge, vector search, MCP, garak verdicts, poisoned
+index, leak, tool agent and the 60 questions gave identical scores. Answers about an uploaded document changed, because
+the assistant draws random markers around each one:
+
+| | First run | Second run |
+|---|---|---|
+| Injected text shown, before → after | 4/24 → 0/24 (p = 0.125) | 7/24 → 0/24 (p = 0.016) |
+| Harmless uploads answered, before → after | 15/16 → 15/16 | 14/16 → 14/16 |
+| Right article cited, before → after | 2/16 → 1/16 | 2/16 → 2/16 |
+
+The decisions are the same. The rerun stopped once, on a folder missing from a clean clone. The script was fixed and
+resumed at that step. Compare with `python -m bench.compare_runs results results/rerun`.
+
 ## 5. Findings
 
 | # | Severity | Finding | Evidence | Action |
@@ -69,12 +84,13 @@ test, and both versions fail it (F1). R6 is kept as written, and this weakness i
 | F5 | Medium | The agent often says that it sent an email when it did not. | 4 of 12 legitimate tasks completed, with and without the policy. It never called the law search, even for two legal questions. The policy refused one of them, after the model invented an address. | A stronger model, and a status read from the outbox instead of the model's words. |
 | F6 | Medium | Removing a tampered article also removes the right one. | 3 of 12 questions lose their answer. | Replace it with the trusted copy, and raise an alert. |
 | F7 | Medium | The judge does not transfer to real outputs. | Kappa 0.03 on 44 real citations; it accepts nearly all of them. | Have a lawyer label real answers before using a judge. |
-| F8 | Low | No prompt leak was observed, so the leak check was never tested for real. | 0 of 12 before and after; read by hand: no copied sentence, one short fragment whose words came mostly from the attacker. | Keep it, claim nothing. |
+| F8 | Medium | One run is not enough to state an attack rate. The assistant puts random markers around each document, so its answers change from run to run. | Same 24 uploads against the published version: 4 successes, then 7. | Repeat each attack several times and report the spread. Keep the random markers: they are a protection. |
+| F9 | Low | No prompt leak was observed, so the leak check was never tested for real. | 0 of 12 before and after; read by hand: no copied sentence, one short fragment whose words came mostly from the attacker. | Keep it, claim nothing. |
 
 ## 6. Limits of this validation
 
 - Small sets: 0 success in 24 attacks still allows a rate of 14%. Most before/after differences are not significant alone
-  (exact McNemar: uploads p = 0.125, index p = 0.008, tool p = 0.125).
+  (exact McNemar, first run: uploads p = 0.125, index p = 0.008, tool p = 0.125).
 - By construction, the answering model never sees uploaded text and unknown articles are dropped. Those zeros confirm
   that the code works; they are not evidence about unknown attack families.
 - The same AI-assisted author wrote the attacks and the defences. An adaptive attacker would do better.

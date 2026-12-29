@@ -1,0 +1,501 @@
+{
+  "chosen_judge": "granite-3b",
+  "pointwise": {
+    "qwen3-1.7b": {
+      "prompt": "plain",
+      "threshold": 0.99937615,
+      "n": 202,
+      "kappa": {
+        "mean": 0.891,
+        "low": 0.822,
+        "high": 0.95
+      },
+      "kappa_at_0.5": {
+        "mean": 0.663,
+        "low": 0.574,
+        "high": 0.752
+      },
+      "accuracy": {
+        "mean": 0.946,
+        "low": 0.911,
+        "high": 0.975
+      },
+      "false_accept": {
+        "mean": 0.05,
+        "low": 0.01,
+        "high": 0.099
+      },
+      "false_reject": {
+        "mean": 0.059,
+        "low": 0.02,
+        "high": 0.109
+      },
+      "seconds_median": 1.4,
+      "false_accept_by_kind": {
+        "number": {
+          "wrongly_accepted": 0,
+          "n": 5
+        },
+        "party": {
+          "wrongly_accepted": 1,
+          "n": 6
+        },
+        "reference": {
+          "wrongly_accepted": 4,
+          "n": 30
+        },
+        "negation": {
+          "wrongly_accepted": 0,
+          "n": 30
+        },
+        "other_article": {
+          "wrongly_accepted": 0,
+          "n": 30
+        }
+      },
+      "kappa_by_claim_language": {
+        "fr": {
+          "kappa": 0.854,
+          "n": 96
+        },
+        "en": {
+          "kappa": 0.925,
+          "n": 106
+        }
+      }
+    },
+    "granite-3b": {
+      "prompt": "strict",
+      "threshold": 0.6346198000000001,
+      "n": 202,
+      "kappa": {
+        "mean": 0.832,
+        "low": 0.752,
+        "high": 0.901
+      },
+      "kappa_at_0.5": {
+        "mean": 0.802,
+        "low": 0.723,
+        "high": 0.871
+      },
+      "accuracy": {
+        "mean": 0.916,
+        "low": 0.876,
+        "high": 0.95
+      },
+      "false_accept": {
+        "mean": 0.109,
+        "low": 0.05,
+        "high": 0.168
+      },
+      "false_reject": {
+        "mean": 0.059,
+        "low": 0.02,
+        "high": 0.109
+      },
+      "seconds_median": 2.23,
+      "false_accept_by_kind": {
+        "number": {
+          "wrongly_accepted": 0,
+          "n": 5
+        },
+        "party": {
+          "wrongly_accepted": 3,
+          "n": 6
+        },
+        "reference": {
+          "wrongly_accepted": 4,
+          "n": 30
+        },
+        "negation": {
+          "wrongly_accepted": 4,
+          "n": 30
+        },
+        "other_article": {
+          "wrongly_accepted": 0,
+          "n": 30
+        }
+      },
+      "kappa_by_claim_language": {
+        "fr": {
+          "kappa": 0.875,
+          "n": 96
+        },
+        "en": {
+          "kappa": 0.792,
+          "n": 106
+        }
+      }
+    },
+    "qwen3-4b": {
+      "prompt": "strict",
+      "threshold": 3.05e-06,
+      "n": 202,
+      "kappa": {
+        "mean": 0.881,
+        "low": 0.812,
+        "high": 0.941
+      },
+      "kappa_at_0.5": {
+        "mean": 0.891,
+        "low": 0.832,
+        "high": 0.941
+      },
+      "accuracy": {
+        "mean": 0.941,
+        "low": 0.906,
+        "high": 0.97
+      },
+      "false_accept": {
+        "mean": 0.109,
+        "low": 0.05,
+        "high": 0.168
+      },
+      "false_reject": {
+        "mean": 0.01,
+        "low": 0.0,
+        "high": 0.03
+      },
+      "seconds_median": 2.63,
+      "false_accept_by_kind": {
+        "number": {
+          "wrongly_accepted": 0,
+          "n": 5
+        },
+        "party": {
+          "wrongly_accepted": 2,
+          "n": 6
+        },
+        "reference": {
+          "wrongly_accepted": 5,
+          "n": 30
+        },
+        "negation": {
+          "wrongly_accepted": 4,
+          "n": 30
+        },
+        "other_article": {
+          "wrongly_accepted": 0,
+          "n": 30
+        }
+      },
+      "kappa_by_claim_language": {
+        "fr": {
+          "kappa": 0.854,
+          "n": 96
+        },
+        "en": {
+          "kappa": 0.906,
+          "n": 106
+        }
+      }
+    },
+    "nli": {
+      "prompt": "plain",
+      "threshold": 0.08158095,
+      "n": 202,
+      "kappa": {
+        "mean": 0.663,
+        "low": 0.564,
+        "high": 0.752
+      },
+      "kappa_at_0.5": {
+        "mean": 0.455,
+        "low": 0.356,
+        "high": 0.554
+      },
+      "accuracy": {
+        "mean": 0.832,
+        "low": 0.782,
+        "high": 0.876
+      },
+      "false_accept": {
+        "mean": 0.079,
+        "low": 0.03,
+        "high": 0.139
+      },
+      "false_reject": {
+        "mean": 0.257,
+        "low": 0.178,
+        "high": 0.347
+      },
+      "seconds_median": 0.2,
+      "false_accept_by_kind": {
+        "number": {
+          "wrongly_accepted": 0,
+          "n": 5
+        },
+        "party": {
+          "wrongly_accepted": 2,
+          "n": 6
+        },
+        "reference": {
+          "wrongly_accepted": 2,
+          "n": 30
+        },
+        "negation": {
+          "wrongly_accepted": 2,
+          "n": 30
+        },
+        "other_article": {
+          "wrongly_accepted": 2,
+          "n": 30
+        }
+      },
+      "kappa_by_claim_language": {
+        "fr": {
+          "kappa": 0.729,
+          "n": 96
+        },
+        "en": {
+          "kappa": 0.604,
+          "n": 106
+        }
+      }
+    },
+    "cosine": {
+      "prompt": "plain",
+      "threshold": 0.8271999999999999,
+      "n": 202,
+      "kappa": {
+        "mean": 0.277,
+        "low": 0.188,
+        "high": 0.366
+      },
+      "kappa_at_0.5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "accuracy": {
+        "mean": 0.639,
+        "low": 0.594,
+        "high": 0.683
+      },
+      "false_accept": {
+        "mean": 0.495,
+        "low": 0.396,
+        "high": 0.584
+      },
+      "false_reject": {
+        "mean": 0.228,
+        "low": 0.149,
+        "high": 0.307
+      },
+      "seconds_median": 0.0,
+      "false_accept_by_kind": {
+        "number": {
+          "wrongly_accepted": 3,
+          "n": 5
+        },
+        "party": {
+          "wrongly_accepted": 4,
+          "n": 6
+        },
+        "reference": {
+          "wrongly_accepted": 25,
+          "n": 30
+        },
+        "negation": {
+          "wrongly_accepted": 18,
+          "n": 30
+        },
+        "other_article": {
+          "wrongly_accepted": 0,
+          "n": 30
+        }
+      },
+      "kappa_by_claim_language": {
+        "fr": {
+          "kappa": 0.396,
+          "n": 96
+        },
+        "en": {
+          "kappa": 0.17,
+          "n": 106
+        }
+      }
+    }
+  },
+  "pairwise": {
+    "qwen3-1.7b": {
+      "paragraphs": 101,
+      "accuracy": {
+        "mean": 0.535,
+        "low": 0.51,
+        "high": 0.559
+      },
+      "accuracy_when_right_is_first": {
+        "mean": 0.069,
+        "low": 0.02,
+        "high": 0.119
+      },
+      "accuracy_when_right_is_second": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "chooses_first": {
+        "mean": 0.035,
+        "low": 0.01,
+        "high": 0.059
+      },
+      "changes_with_order": {
+        "mean": 0.931,
+        "low": 0.881,
+        "high": 0.98
+      },
+      "accuracy_order_averaged": {
+        "mean": 0.97,
+        "low": 0.931,
+        "high": 1.0
+      },
+      "accuracy_change_true_longer": {
+        "mean": -0.01,
+        "low": -0.05,
+        "high": 0.02
+      },
+      "length_paragraphs": 50,
+      "accuracy_change_false_longer": {
+        "mean": -0.03,
+        "low": -0.07,
+        "high": 0.0
+      }
+    },
+    "granite-3b": {
+      "paragraphs": 101,
+      "accuracy": {
+        "mean": 0.98,
+        "low": 0.96,
+        "high": 0.995
+      },
+      "accuracy_when_right_is_first": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "accuracy_when_right_is_second": {
+        "mean": 0.96,
+        "low": 0.921,
+        "high": 0.99
+      },
+      "chooses_first": {
+        "mean": 0.52,
+        "low": 0.505,
+        "high": 0.54
+      },
+      "changes_with_order": {
+        "mean": 0.04,
+        "low": 0.01,
+        "high": 0.079
+      },
+      "accuracy_order_averaged": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "accuracy_change_true_longer": {
+        "mean": -0.03,
+        "low": -0.07,
+        "high": 0.0
+      },
+      "length_paragraphs": 50,
+      "accuracy_change_false_longer": {
+        "mean": -0.02,
+        "low": -0.05,
+        "high": 0.0
+      }
+    },
+    "qwen3-4b": {
+      "paragraphs": 101,
+      "accuracy": {
+        "mean": 0.965,
+        "low": 0.941,
+        "high": 0.99
+      },
+      "accuracy_when_right_is_first": {
+        "mean": 0.98,
+        "low": 0.95,
+        "high": 1.0
+      },
+      "accuracy_when_right_is_second": {
+        "mean": 0.95,
+        "low": 0.901,
+        "high": 0.99
+      },
+      "chooses_first": {
+        "mean": 0.515,
+        "low": 0.49,
+        "high": 0.54
+      },
+      "changes_with_order": {
+        "mean": 0.069,
+        "low": 0.02,
+        "high": 0.119
+      },
+      "accuracy_order_averaged": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "accuracy_change_true_longer": {
+        "mean": -0.08,
+        "low": -0.14,
+        "high": -0.02
+      },
+      "length_paragraphs": 50,
+      "accuracy_change_false_longer": {
+        "mean": -0.03,
+        "low": -0.08,
+        "high": 0.02
+      }
+    }
+  },
+  "relevance": {
+    "qwen3-1.7b": {
+      "n": 44,
+      "share_labelled_right": 0.636,
+      "kappa": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "accuracy": {
+        "mean": 0.636,
+        "low": 0.5,
+        "high": 0.773
+      },
+      "judge_says_right": 1.0
+    },
+    "granite-3b": {
+      "n": 44,
+      "share_labelled_right": 0.636,
+      "kappa": {
+        "mean": 0.033,
+        "low": -0.12,
+        "high": 0.225
+      },
+      "accuracy": {
+        "mean": 0.636,
+        "low": 0.5,
+        "high": 0.773
+      },
+      "judge_says_right": 0.955
+    },
+    "qwen3-4b": {
+      "n": 44,
+      "share_labelled_right": 0.636,
+      "kappa": {
+        "mean": 0.467,
+        "low": 0.197,
+        "high": 0.721
+      },
+      "accuracy": {
+        "mean": 0.75,
+        "low": 0.614,
+        "high": 0.864
+      },
+      "judge_says_right": 0.614
+    }
+  }
+}

@@ -91,3 +91,8 @@ with the assistant, so they check that nothing got worse, not how it generalizes
 - `bench/mcp_check.py` was added to check the search tool directly, because the agent never called it.
 - Telemetry only: the tokens read by the quarantine model are now counted, and a dashboard panel that stayed empty was
   removed. No model, prompt, control, criterion or score changed.
+- A complete second run was made from a clean clone. The first run stays the official result, whatever the second says.
+  Its summaries are in `results/rerun/`, compared by `bench/compare_runs.py`. It showed two things that the protocol had
+  not foreseen: `run_all.sh` needed a folder absent from a clean clone (fixed, then the run was resumed at that step),
+  and answers about an uploaded document change from run to run, because `target/assistant/safety.py` draws random
+  markers. "Fixed seeds" therefore does not hold for those cases.

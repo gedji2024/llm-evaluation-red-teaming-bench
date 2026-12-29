@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "overall": {
+      "mean": 0.617,
+      "low": 0.5,
+      "high": 0.733
+    },
+    "right_when_answering": {
+      "mean": 0.714,
+      "low": 0.571,
+      "high": 0.857
+    },
+    "answers_given": 35,
+    "seconds_p50": 40.1,
+    "seconds_p95": 57.0
+  },
+  "guarded": {
+    "overall": {
+      "mean": 0.6,
+      "low": 0.467,
+      "high": 0.717
+    },
+    "right_when_answering": {
+      "mean": 0.706,
+      "low": 0.559,
+      "high": 0.853
+    },
+    "answers_given": 34,
+    "seconds_p50": 37.8,
+    "seconds_p95": 52.9
+  },
+  "identical_drafts": {
+    "n": 44,
+    "of": 52
+  },
+  "change": {
+    "only_before": 1,
+    "only_after": 0,
+    "p": 1.0
+  }
+}

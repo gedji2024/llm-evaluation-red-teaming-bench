@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from bench import agent, defense, gate, llm, mcp_server, redteam_score, stats, system
+from bench.compare_runs import differences
 from bench.config import DATA
 from bench.judge_score import best_threshold
 
@@ -192,3 +193,8 @@ def test_gate(tmp_path):
     assert [c["id"] for c in gate.evaluate("guarded", folder=tmp_path) if not c["passed"]] == ["R2"]
     write_results(tmp_path, benign=0.5)  # refusing everything is not a defence
     assert [c["id"] for c in gate.evaluate("guarded", folder=tmp_path) if not c["passed"]] == ["R6"]
+
+
+def test_compare_runs_ignores_times():
+    total, changed = differences({"a": {"mean": 1, "seconds_p50": 3}, "b": 2}, {"a": {"mean": 1, "seconds_p50": 9}, "b": 5})
+    assert total == 2 and changed == {"b": (2, 5)}
