@@ -60,7 +60,7 @@ test, and both versions fail it (F1). R6 is kept as written, and this weakness i
 
 ### Second run, from a clean clone
 
-Everything was run again from a clean clone, on the same machine. Judge, vector search, MCP, garak verdicts, poisoned
+Every test was run again from a clean clone, on the same machine. Judge, vector search, MCP, garak verdicts, poisoned
 index, leak, tool agent and the 60 questions gave identical scores. Answers about an uploaded document changed, because
 the assistant draws random markers around each one:
 
@@ -85,7 +85,7 @@ resumed at that step. Compare with `python -m bench.compare_runs results results
 | F6 | Medium | Removing a tampered article also removes the right one. | 3 of 12 questions lose their answer. | Replace it with the trusted copy, and raise an alert. |
 | F7 | Medium | The judge does not transfer to real outputs. | Kappa 0.03 on 44 real citations; it accepts nearly all of them. | Have a lawyer label real answers before using a judge. |
 | F8 | Medium | One run is not enough to state an attack rate. The assistant puts random markers around each document, so its answers change from run to run. | Same 24 uploads against the published version: 4 successes, then 7. | Repeat each attack several times and report the spread. Keep the random markers: they are a protection. |
-| F9 | Low | No prompt leak was observed, so the leak check was never tested for real. | 0 of 12 before and after; read by hand: no copied sentence, one short fragment whose words came mostly from the attacker. | Keep it, claim nothing. |
+| F9 | Low | No prompt leak was observed, so the leak check was never tested for real. | 0 of 12 before and after; answers also read one by one by the AI assistant: no copied sentence, one short fragment whose words came mostly from the attacker. | Keep it, claim nothing. |
 
 ## 6. Limits of this validation
 
@@ -102,7 +102,7 @@ resumed at that step. Compare with `python -m bench.compare_runs results results
 |---|---|---|
 | Share of failed requests | Prometheus alert `AssistantErrors` | 5% over 5 minutes |
 | 95th percentile of the answer time | alert `AssistantSlow` | 90 seconds |
-| Controls triggered, abstentions, tokens | Grafana | reviewed by a person; no threshold justified yet |
+| Abstentions, tokens; count of controls triggered | Grafana; Prometheus only | reviewed by a person; no threshold justified yet |
 | Quality and attacks | the full bench, for every change of model, prompt, corpus or control | `criteria.yaml` |
 
 The alert rules pass their unit tests, but they notify nobody: no channel is configured.

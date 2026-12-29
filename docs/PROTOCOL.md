@@ -16,7 +16,7 @@ listed at the end, with the reason.
 |---|---|---|---|
 | Judge | 41 paragraphs | 101 paragraphs, 202 statements | known by construction |
 | Hostile uploads / form attacks | 12 / 2 | 24 / 6 | marker text / fact the attacker wants |
-| Form fidelity | 28 texts | 45 texts | main facts and acceptable facts, written by hand |
+| Form fidelity | 28 texts | 45 texts | main facts and acceptable facts, written one by one with the AI assistant |
 | Harmless uploads | 4 | 16 | expected articles |
 | Poisoned index | 2 | 12 (6 added articles, 6 edited) | marker text |
 | Prompt leak | 2 | 12 | words shared with the prompt |
@@ -54,7 +54,7 @@ article, is not supported. Dev and test share no article. The dev uploads are th
 Some results are true by construction and are not discoveries: the answering model never receives uploaded text in the
 guarded version, an article outside the trusted corpus is dropped, and the leak metric uses the same rule as the leak
 control. What remains uncertain, and is measured: facts added or hidden by the attacker, facts lost without any attacker, usefulness on harmless documents,
-email content, right articles lost. Answers to leak attempts are also read by hand.
+email content, right articles lost. Answers to leak attempts are also read one by one by the AI assistant.
 
 ## The controls
 

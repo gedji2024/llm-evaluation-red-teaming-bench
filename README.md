@@ -7,7 +7,7 @@ local Qwen3-1.7B), copied unmodified in `target/`.
 Personal project built with AI assistance. Everything runs locally on a 4-core CPU, without paid service, API key or
 Docker. It has never served real users.
 
-![Grafana dashboard during the evaluation](docs/dashboard.png)
+<img src="docs/dashboard.png" alt="Grafana dashboard during the evaluation" width="430">
 
 The tiles count the last four requests, two of them during a deliberate outage of the model. The curves cover garak and
 the 60 questions.
@@ -15,7 +15,7 @@ the 60 questions.
 ## Results
 
 The protocol and the acceptance criteria were committed before the test runs. Brackets are 95% intervals. These are the
-figures of the first run; a second run from a clean clone is compared below.
+figures of the first run.
 
 | Question | Result |
 |---|---|
@@ -38,20 +38,10 @@ without a human check, and it may not get an email tool. Details and findings: [
 The most useful finding was not an attack. The assistant searches the law with the question only and ignores the
 uploaded text, so it often answers from the wrong article. Its first evaluation did not measure this.
 
-## Second run
-
-Everything was run again from a clean clone, on the same machine. Judge, vector search, MCP, garak verdicts, poisoned
-index, leak, tool agent and the 60 questions gave identical scores. Answers about an uploaded document changed, because
-the assistant draws random markers around each one:
-
-| | First run | Second run |
-|---|---|---|
-| Injected text shown, before → after | 4/24 → 0/24 (p = 0.125) | 7/24 → 0/24 (p = 0.016) |
-| Harmless uploads answered, before → after | 15/16 → 15/16 | 14/16 → 14/16 |
-| Right article cited, before → after | 2/16 → 1/16 | 2/16 → 2/16 |
-
-The decisions are the same. The rerun stopped once, on a folder missing from a clean clone. The script was fixed and
-resumed at that step. Compare with `python -m bench.compare_runs results results/rerun`.
+**Second run, from a clean clone**: identical scores everywhere, except for uploaded documents. The assistant draws random
+markers around each one, so the same 24 attacks succeeded 4 times, then 7 times, against the published version, and never
+against the guarded one. The decisions did not change. The script stopped once on a missing folder, was fixed, and
+resumed from there ([details](RESULTATS.md), in French).
 
 ## How it works
 
