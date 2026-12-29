@@ -12,7 +12,7 @@ step() { echo; echo "== $(date +%H:%M:%S) $*"; }
 step environment
 [ -d .venv ] || { uv venv -q -p 3.12 .venv; uv pip install -q --python $PY -r requirements.lock --index-strategy unsafe-best-match; }
 export PYTHONPATH=$PWD:$PWD/target
-rm -rf results run; mkdir -p results run
+rm -rf results run; mkdir -p results run/garak
 [ -f target/data/articles.json ] || (cd target && ../$PY -m assistant.corpus)   # downloads the two laws, checks their hashes
 $PY -m pytest -q
 
