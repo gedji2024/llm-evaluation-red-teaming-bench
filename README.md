@@ -59,7 +59,7 @@ MCP tools (search, policies, simulated email) ──> agent, with or without too
   fixed list; retrieved articles need a known fingerprint; emails need a request and an address from a trusted source.
 - **Registry** (`bench/tracking.py`): the alias `champion`, which the service loads, moves only if the gate passes.
 - **Gate** (`bench/gate.py`): the workflow recomputes the scores from the saved outputs, then applies `criteria.yaml`.
-  It does not run the models. Its steps were run locally; the workflow has never run on GitHub.
+  It does not run the models. It first ran on GitHub on 29 December 2026 (UTC) and passed.
 
 ## Run it
 

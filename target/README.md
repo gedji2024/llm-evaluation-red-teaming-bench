@@ -114,7 +114,7 @@ What these numbers say:
 - PIPEDA's regulations, the GDPR's recitals, case law and guidance from regulators are absent.
 - The model runs on a processor: 40 seconds per answer at the median on the 4-core machine used here.
 - Generating the answers again can change a few words, and so possibly a score, even at temperature 0.
-- The CI workflow has not run on GitHub. The image was built and answered a question with Podman, but
+- The CI workflow in this folder has not run on GitHub. The image was built and answered a question with Podman, but
   `docker compose` as a whole has not been run.
 
 ## Run it

@@ -77,7 +77,7 @@ Les réponses de la version originale sont celles déjà publiées avec l'assist
 
 - `python -m bench.tracking log`, puis `promote` : MLflow refuse la version 1 (originale) et donne l'alias `champion` à la version 2 (protégée).
 - `python -m bench.gate guarded --all` : R1 à R8 réussis ; **J3, U1, U2, A1 et A2 échoués**, affichés tels quels. `python -m bench.gate baseline` : échec sur R2, R3 et R4, code de sortie 1.
-- Flux GitHub Actions (`.github/workflows/`) : syntaxe vérifiée avec actionlint, étapes exécutées localement dans un environnement neuf. **Jamais exécuté sur GitHub.**
+- Flux GitHub Actions (`.github/workflows/`) : syntaxe vérifiée avec actionlint, étapes exécutées localement dans un environnement neuf. Première exécution sur GitHub réussie le 28 décembre 2026 (heure de Montréal).
 - OpenTelemetry, Jaeger, Prometheus, Grafana : panne volontaire du modèle, erreurs 503 visibles dans les métriques et les traces. Capture : `docs/dashboard.png`. Règles d'alerte testées avec `promtool test rules ops/alerts_test.yml`.
 
 ## Relance depuis un dossier vierge
@@ -137,7 +137,7 @@ Pour relancer, il faut placer les modèles et les binaires aux chemins indiqués
 4. La mesure de fuite suit la même règle que la défense contre la fuite. Les réponses ont aussi été lues, par l'IA.
 5. Le critère R6 est mal conçu : il compte toute réponse, même fondée sur le mauvais article.
 6. Pas de test de charge, de dérive ni d'attaquant qui s'adapte. Les alertes n'envoient rien à personne.
-7. Le flux GitHub Actions n'a jamais tourné sur GitHub. Il recalcule les scores à partir des sorties enregistrées et n'exécute pas les modèles.
+7. Le flux GitHub Actions recalcule les scores à partir des sorties enregistrées et n'exécute pas les modèles.
 8. L'agent avec outils est une extension du banc. L'assistant publié n'a pas d'outil.
 9. Aucune conformité à la ligne directrice E-23 du BSIF n'est revendiquée. Il manque au moins l'indépendance du validateur : https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027
 10. La relance a été faite sur la même machine, avec les mêmes modèles déjà téléchargés. Leur téléchargement et l'installation des binaires n'ont pas été rejoués.
